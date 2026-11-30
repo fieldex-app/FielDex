@@ -1,0 +1,42 @@
+name: Something doesn't work
+description: Scan misreads, something looks wrong, or FielDex won't start.
+body:
+  - type: dropdown
+    id: system
+    attributes:
+      label: Where are you running FielDex?
+      options:
+        - Retroid Pocket Duo
+        - Another Android handheld or phone
+        - Windows
+        - Mac
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device or system version
+      placeholder: "e.g. AYN Thor, Windows 11, macOS 15, Ubuntu 24.04"
+  - type: input
+    id: version
+    attributes:
+      label: FielDex version
+      description: The version you downloaded (it is in the file name, for example FielDex-1.19.0-Setup.exe). On Android, Settings → Apps → FielDex shows it.
+      placeholder: "e.g. 1.19"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what FielDex did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Pictures (optional)
+      description: >-
+        For a Scan problem, turn on Settings → Keep the last scan picture, scan again, and attach the saved picture.
+        Crop out your in-game name if you'd rather not share it.

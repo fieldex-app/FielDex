@@ -1,0 +1,49 @@
+# Publishes a FielDex release from a draft, as GitHub's own bot, so the release page shows "github-actions" rather
+# than a personal account.
+#
+# 1. Make a draft release whose tag is "draft-<version tag>" (for example draft-v1.19), with the notes and every
+#    download attached. Drafts aren't public.
+# 2. Actions -> "Publish release" -> Run workflow, with the version tag (v1.19).
+# The bot makes the real release (tag v1.19 on main, marked Latest) with the same title, notes and files, then
+# deletes the draft.
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag, for example v1.19
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Re-publish the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || { echo "not a version tag: $TAG"; exit 1; }
+          id=$(gh api "repos/$REPO/releases?per_page=100" --jq ".[] | select(.draft and .tag_name == \"draft-$TAG\") | .id" | head -n1)
+          [ -n "$id" ] || { echo "no draft release with the tag draft-$TAG"; exit 1; }
+          gh api "repos/$REPO/releases/$id" --jq '.name' > title.txt
+          gh api "repos/$REPO/releases/$id" --jq '.body' > notes.md
+          mkdir files
+          gh api "repos/$REPO/releases/$id/assets?per_page=100" --jq '.[] | "\(.id) \(.size) \(.name)"' > assets.txt
+          while read -r aid size name; do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
+              "https://api.github.com/repos/$REPO/releases/assets/$aid" -o "files/$name"
+            [ "$(stat -c %s "files/$name")" = "$size" ] || { echo "size mismatch: $name"; exit 1; }
+            echo "got $name ($size bytes)"
+          done < assets.txt
+          (cd files && sha256sum *)
+          gh release create "$TAG" files/* --repo "$REPO" --target main --title "$(cat title.txt)" --notes-file notes.md --latest
+          gh api -X DELETE "repos/$REPO/releases/$id"
+          echo "published $TAG"
