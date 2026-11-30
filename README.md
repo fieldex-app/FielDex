@@ -97,7 +97,7 @@ buttons or change its files. **Auto-scan** scans by itself when a wild battle st
 
 ## Reporting a problem
 
-Open an [issue](../../issues/new/choose) with your device or system, the FielDex version you downloaded (for example 1.19)
+Open an [issue](../../issues/new/choose) with your device or system, the FielDex version (from 1.20 on it is at the bottom of FielDex's Settings; before that, in the file name you downloaded)
 and what happened. If Scan misreads something, turn on **Settings → Keep the last scan picture**, scan again, and
 attach the saved picture. Crop out your in-game name if you'd rather not share it.
 

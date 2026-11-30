@@ -22,7 +22,7 @@ body:
     id: version
     attributes:
       label: FielDex version
-      description: The version you downloaded (it is in the file name, for example FielDex-1.19.0-Setup.exe). On Android, Settings → Apps → FielDex shows it.
+      description: From 1.20 on, the bottom of FielDex's Settings shows it (for example "FielDex 1.20 · Windows"). Before that, it is in the file name you downloaded (for example FielDex-1.19.0-Setup.exe), or on Android in Settings → Apps → FielDex.
       placeholder: "e.g. 1.19"
     validations:
       required: true
