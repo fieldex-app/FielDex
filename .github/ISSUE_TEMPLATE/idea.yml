@@ -1,0 +1,15 @@
+name: Suggest an idea
+description: Something FielDex could do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like FielDex to do?
+      description: What you're trying to do in PokeMMO, and how FielDex could help.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now? (optional)

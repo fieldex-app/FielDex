@@ -68,7 +68,7 @@ folder: `sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox`.
 ## First start: your game files
 
 Like PokeMMO, FielDex reads the Pokémon pictures, cries, Pokédex text, Town Maps and badge art from the game files you
-already use. None come with FielDex. On first start, the **Game files** screen asks for them:
+already use, in their English versions. No game files come with FielDex. On first start, the **Game files** screen asks for them:
 
 | Game | Needed? | Gives |
 | --- | --- | --- |
@@ -101,6 +101,8 @@ Open an [issue](../../issues/new/choose) with your device or system, the FielDex
 and what happened. If Scan misreads something, turn on **Settings → Keep the last scan picture**, scan again, and
 attach the saved picture. Crop out your in-game name if you'd rather not share it.
 
+Have an idea? Use the *Suggest an idea* form. For a security problem, email instead: see [SECURITY.md](SECURITY.md).
+
 ## Privacy
 
 FielDex never goes online, and has no account, analytics or ads. Your game files are read on your device and what's
@@ -111,5 +113,9 @@ turn on *Keep the last scan picture*. Full details: [fieldex.app/privacy](https:
 
 FielDex is an unofficial fan tool. It is not affiliated with or endorsed by PokeMMO, Nintendo, Game Freak, Creatures
 or The Pokémon Company, and it includes no game files. Pokémon, Pokémon names and PokeMMO are trademarks of their
-owners. This repository holds FielDex's downloads and bug reports; the app is free to download and use. Terms:
-[fieldex.app/terms](https://fieldex.app/terms).
+owners.
+
+This repository holds FielDex's downloads and bug reports, not its source code. FielDex is free to download and use, but
+it isn't open source: © 2026 FielDex, all rights reserved. Please share a link rather than re-hosting the files.
+Terms: [fieldex.app/terms](https://fieldex.app/terms). What changed: [CHANGELOG.md](CHANGELOG.md). Credits and licences:
+[THIRD_PARTY.md](THIRD_PARTY.md).
