@@ -5,7 +5,7 @@
 #    download attached. Drafts aren't public.
 # 2. Actions -> "Publish release" -> Run workflow, with the version tag (v1.19).
 # The bot makes the real release (tag v1.19 on main, marked Latest) with the same title, notes and files, then
-# deletes the draft.
+# deletes the draft. A beta (v1.23.0-beta.1) is marked as a pre-release and never becomes Latest.
 name: Publish release
 
 on:
@@ -30,7 +30,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || { echo "not a version tag: $TAG"; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+)+(-beta\.[0-9]+)?$ ]] || { echo "not a version tag: $TAG"; exit 1; }
           id=$(gh api "repos/$REPO/releases?per_page=100" --jq ".[] | select(.draft and .tag_name == \"draft-$TAG\") | .id" | head -n1)
           [ -n "$id" ] || { echo "no draft release with the tag draft-$TAG"; exit 1; }
           gh api "repos/$REPO/releases/$id" --jq '.name' > title.txt
@@ -44,6 +44,7 @@ jobs:
             echo "got $name ($size bytes)"
           done < assets.txt
           (cd files && sha256sum *)
-          gh release create "$TAG" files/* --repo "$REPO" --target main --title "$(cat title.txt)" --notes-file notes.md --latest
+          kind=--latest; [[ "$TAG" == *-beta.* ]] && kind=--prerelease
+          gh release create "$TAG" files/* --repo "$REPO" --target main --title "$(cat title.txt)" --notes-file notes.md "$kind"
           gh api -X DELETE "repos/$REPO/releases/$id"
           echo "published $TAG"
